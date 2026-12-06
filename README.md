@@ -7,7 +7,7 @@
 >
 > MVP のための改修は、[設計概要](docs/design-overview.md)のとおりに MVP セットの段階 3・4 で行っています。段階 3-1 で、加入者の統合操作と補償をなくし、許した口だけを通す中継（`/admin/v2`）にしました。段階 4-2 で radsec-ca とエッジへの中継を足しました。
 
-管理面の aka-ossbss から、下流（[aka-vecgen](https://github.com/oyaguma3/aka-vecgen) と [aka-radius](https://github.com/oyaguma3/aka-radius) の管理API 2.0.0、[radsec-ca](https://github.com/oyaguma3/radsec-ca) と [エッジ](https://github.com/oyaguma3/radsec-edge) の管理API）への変更の経路を 1 つにまとめる中継です（コマンド名 `aka-provisioner`）。
+管理面の aka-ossbss から、下流（[aka-vecgen](https://github.com/oyaguma3/aka-vecgen) の管理API 2.0.0、[aka-radius](https://github.com/oyaguma3/aka-radius) の管理API 2.1.0、[radsec-ca](https://github.com/oyaguma3/radsec-ca) と [エッジ](https://github.com/oyaguma3/radsec-edge) の管理API）への変更の経路を 1 つにまとめる中継です（コマンド名 `aka-provisioner`）。
 
 ```
 [aka-ossbss] ──mTLS（X-Operator-Id / X-Trace-ID / Idempotency-Key）──> [aka-provisioner] ── Valkey（専用。冪等と監査ログ）

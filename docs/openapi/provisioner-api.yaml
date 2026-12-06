@@ -11,7 +11,8 @@ info:
     - `/admin/v2/vecgen/<下流のパス>`・`/admin/v2/radius/<下流のパス>` を、下流の `/admin/v2/<下流のパス>` に中継する。
       `/admin/v2/ca/<下流のパス>` を radsec-ca の `/<下流のパス>` に、`/admin/v2/edges/{edgeId}/<下流のパス>` を、下流の登録簿のそのエッジの
       `/<下流のパス>` に中継する。許すのは下の paths に挙げた口だけで、それ以外は 404（`ROUTE_NOT_ALLOWED`）。
-      aka-vecgen の鍵の読み出し（`GET /subscribers/{imsi}/keys`）と、RADIUS クライアントの書き込みは通さない。
+      aka-vecgen の鍵の読み出し（`GET /subscribers/{imsi}/keys`）、aka-radius の高速再認証の文脈を消す口
+      （`DELETE /subscribers/{imsi}/reauth`）、RADIUS クライアントの書き込みは通さない。
     - 要求の本文とクエリは解釈せずにそのまま送り、下流の応答（エラーを含む）をそのまま返す。項目は下流の OpenAPI
       （aka-vecgen・aka-radius の `docs/openapi/admin-api.yaml`、radsec-ca の `docs/openapi/ca-api.yaml`、radsec-edge の
       `docs/openapi/edge-api.yaml`）を正とし、ここには写さない。

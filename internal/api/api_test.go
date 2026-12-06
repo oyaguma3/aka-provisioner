@@ -346,9 +346,10 @@ func TestActions(t *testing.T) {
 func TestDenied(t *testing.T) {
 	e := newEnv(t)
 	for _, c := range []struct{ method, path, ds string }{
-		{http.MethodGet, "/admin/v2/vecgen/subscribers/440100123456789/keys", "vecgen"}, // 鍵の読み出しは通さない
-		{http.MethodPost, "/admin/v2/radius/clients", "radius"},                         // RADIUS クライアントの書き込みはない
-		{http.MethodPut, "/admin/v2/radius/subscribers", "radius"},                      // メソッドが違うだけでも許さない
+		{http.MethodGet, "/admin/v2/vecgen/subscribers/440100123456789/keys", "vecgen"},      // 鍵の読み出しは通さない
+		{http.MethodPost, "/admin/v2/radius/clients", "radius"},                              // RADIUS クライアントの書き込みはない
+		{http.MethodDelete, "/admin/v2/radius/subscribers/440100123456789/reauth", "radius"}, // 高速再認証の文脈を消す口は通さない
+		{http.MethodPut, "/admin/v2/radius/subscribers", "radius"},                           // メソッドが違うだけでも許さない
 		{http.MethodGet, "/admin/v2/vecgen/unknown", "vecgen"},
 		{http.MethodDelete, "/admin/v2/ca/cas/tenant.acme", "ca"},
 		{http.MethodPost, "/admin/v2/ca/cas/tenant.acme/refresh", "ca"}, // crl:refresh の綴りの違い

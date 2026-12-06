@@ -1,4 +1,4 @@
-# テスト、イメージのビルドと compose の設定の確認、下流（aka-vecgen・aka-radius の管理API 2.0.0、radsec-ca、エッジ）との契約の試験を行う。
+# テスト、イメージのビルドと compose の設定の確認、下流（aka-vecgen の管理API 2.0.0、aka-radius の管理API 2.1.0、radsec-ca、エッジ）との契約の試験を行う。
 name: CI
 
 on:
@@ -262,7 +262,7 @@ jobs:
       # 契約の試験の相手にする下流のコミット。aka-mvpset の versions.env の VECGEN_REF・RADIUS_REF・CA_REF・EDGE_REF と一致させる
       # （下流の API を変えたら、その main に入った後のコミットに更新する）。
       VECGEN_REF: 42f5f5d6c996471d0e7cfb2f63c5ccc3d775e503
-      RADIUS_REF: 603f8c91af61bf5df1731790ac4355e439fe43da
+      RADIUS_REF: 4f08a70b70feda54a42493ec2008bff6abf6eaaf
       CA_REF: e84ab759f5ef604968e2f690113c8a173c356da0
       EDGE_REF: 4254bace5c81a7976819fdddff4b0d4e5e1424aa
     steps:

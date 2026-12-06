@@ -100,7 +100,7 @@
 | 下流 | 許す口（要点） | 通さない口 |
 |---|---|---|
 | aka-vecgen | `GET /status`、加入者の一覧・一括取得・登録・取得・変更・状態・戻し・削除、`GET /clients`、`GET /av-server-certificate`、`GET /audit-logs` | `GET /subscribers/{imsi}/keys` |
-| aka-radius | `GET /status`、加入者の一覧・一括取得・登録・取得・変更・状態・戻し・削除、`GET /sessions`、`GET /usage`、`GET /clients`、`GET /sources`、`GET /audit-logs` | — （書き込みの口のない RADIUS クライアントと取得先は、もともと下流にない） |
+| aka-radius | `GET /status`、加入者の一覧・一括取得・登録・取得・変更・状態・戻し・削除、`GET /sessions`、`GET /usage`、`GET /clients`、`GET /sources`、`GET /audit-logs` | `DELETE /subscribers/{imsi}/reauth`（高速再認証の文脈を消す口。aka-radius の管理API 2.1.0 から。加入者の状態・ルール・取得先を変えれば aka-radius が自分で消すので、管理面からは通さない。書き込みの口のない RADIUS クライアントと取得先は、もともと下流にない） |
 | radsec-ca | OpenAPI の 13 の口すべて（CA の作成と登録・停止、CRL のアップロードと取り直し、取得先の変更、発行、失効、一覧、`/status`） | — |
 | エッジ | OpenAPI の 14 の口すべて（宣言、CSR と証明書、反映、CRL の取り直し、再起動、ログ、最後の接続、`/status`。radsec-edge §12.1） | — |
 

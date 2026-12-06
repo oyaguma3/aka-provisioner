@@ -134,10 +134,16 @@ var allowlist = map[kind][]route{
 	},
 }
 
-// denylist は下流にあるが中継しない口。鍵の経路を限るため（設計概要 §6.2、概要 §12.2）。
+// denylist は下流にあるが中継しない口（設計概要 §6.2）。
 var denylist = map[kind][]route{
+	// 鍵の経路を限るため（概要 §12.2）。
 	kindVecgen: {
 		{http.MethodGet, "/subscribers/{imsi}/keys", ""},
+	},
+	// 高速再認証の文脈を消す口は、データ面のノードの上で使う（aka-radius の運用ガイド 13.5）。
+	// 加入者の状態・ルール・取得先を変えれば aka-radius が自分で消すので、管理面からは要らない。
+	kindRadius: {
+		{http.MethodDelete, "/subscribers/{imsi}/reauth", ""},
 	},
 }
 
