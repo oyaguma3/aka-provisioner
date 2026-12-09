@@ -304,6 +304,7 @@ aka-provisioner の compose が管理面の Fluent Bit を動かす。Docker の
 
 ```
 /opt/aka-provisioner/logs_on_host/*.log {
+    su root root
     daily
     rotate 14
     compress
@@ -315,6 +316,9 @@ aka-provisioner の compose が管理面の Fluent Bit を動かす。Docker の
     dateformat -%Y%m%d
 }
 ```
+
+- `su root root` は外さない。`logs_on_host` は、リポジトリを置いたときのまま作業ユーザーの持ち物でグループが書ける権限なので、この行がないと logrotate は「安全でない権限」（`parent directory has insecure permissions`）として全部のファイルを飛ばし、失敗で終わる。ログは切り替わらずに 1 本のまま増え、圧縮した前の日までのログもできない（監視用の PC に届かない）。
+- 置いた後に確かめる。`sudo logrotate -d /etc/logrotate.d/aka-provisioner` の出力に `skipping` の行がないこと。次の日に、`systemctl is-failed logrotate.service` が `failed` でなく、`logs_on_host/` に日付つきのファイルができていること。
 
 ## 6. 公開範囲
 
