@@ -1,6 +1,6 @@
 module github.com/oyaguma3/aka-provisioner
 
-go 1.27.4
+go 1.27.5
 
 require github.com/valkey-io/valkey-go v1.0.78
 
