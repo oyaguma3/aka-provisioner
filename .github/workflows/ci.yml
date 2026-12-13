@@ -264,7 +264,7 @@ jobs:
       VECGEN_REF: ead04b1054b74431cb2446863b240ecc09fbf8b8
       RADIUS_REF: 15b180e78407f77b637f1395dc21f7829b717ab0
       CA_REF: 1509373cb48f2f7b0b0fcc47301c6ebcc85945a7
-      EDGE_REF: b9c9783eeff82aa4f930358ccb76a6bd3040185b
+      EDGE_REF: f0c1c007cbd4ed1f4e47689ef564825ffddde134
     steps:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
