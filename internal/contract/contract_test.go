@@ -260,6 +260,18 @@ func TestContract(t *testing.T) {
 		if s := c.want(c.do(http.MethodGet, "/radius/sources", "", "t-rd-sources", nil), 200, "sources").body; !strings.Contains(string(s), `"`+sourceID+`"`) {
 			t.Errorf("sources = %s", s)
 		}
+		// Chargeable-User-Identity（aka-radius の管理API 2.2.0）: 固定の値を付け（本文はそのまま通る）、値から加入者を引く。
+		cui := "contract." + imsi[9:]
+		if s := c.want(c.do(http.MethodPatch, "/radius/subscribers/"+imsi, key("rd-cui"), "t-rd-cui",
+			map[string]any{"cui": map[string]any{"mode": "fixed", "value": cui}}), 200, "patch cui").json(t); s["cui"] == nil {
+			t.Errorf("patch cui = %v", s)
+		}
+		if s := c.want(c.do(http.MethodGet, "/radius/cui/lookup?cui="+cui, "", "t-rd-cui-lookup", nil), 200, "cui lookup").body; !strings.Contains(string(s), `"`+imsi+`"`) || !strings.Contains(string(s), `"fixed"`) {
+			t.Errorf("cui lookup = %s", s)
+		}
+		// 回転の値の形でも下流まで届く（当たらなければ 200 で空）。形の違う値は下流の 400 がそのまま返る。
+		c.want(c.do(http.MethodGet, "/radius/cui/lookup?cui=%7EAAAAAAAAAAAAAAAAAAAAAA", "", "t-rd-cui-rotate", nil), 200, "cui lookup rotate")
+		c.want(c.do(http.MethodGet, "/radius/cui/lookup?cui=bad%20value", "", "t-rd-cui-bad", nil), 400, "cui lookup bad")
 		// RADIUS クライアントの書き込みは通さない。
 		if p := c.want(c.do(http.MethodPost, "/radius/clients", key("rd-client"), "t-rd-client", map[string]any{}), 404, "clients write").json(t); p["cause"] != "ROUTE_NOT_ALLOWED" {
 			t.Errorf("clients write = %v", p)

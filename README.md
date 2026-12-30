@@ -7,7 +7,7 @@
 >
 > MVP のための改修は、[設計概要](docs/design-overview.md)のとおりに MVP セットの段階 3・4 で行っています。段階 3-1 で、加入者の統合操作と補償をなくし、許した口だけを通す中継（`/admin/v2`）にしました。段階 4-2 で radsec-ca とエッジへの中継を足しました。
 
-管理面の aka-ossbss から、下流（[aka-vecgen](https://github.com/oyaguma3/aka-vecgen) の管理API 2.0.0、[aka-radius](https://github.com/oyaguma3/aka-radius) の管理API 2.1.0、[radsec-ca](https://github.com/oyaguma3/radsec-ca) と [エッジ](https://github.com/oyaguma3/radsec-edge) の管理API）への変更の経路を 1 つにまとめる中継です（コマンド名 `aka-provisioner`）。
+管理面の aka-ossbss から、下流（[aka-vecgen](https://github.com/oyaguma3/aka-vecgen) の管理API 2.0.0、[aka-radius](https://github.com/oyaguma3/aka-radius) の管理API 2.2.0、[radsec-ca](https://github.com/oyaguma3/radsec-ca) と [エッジ](https://github.com/oyaguma3/radsec-edge) の管理API）への変更の経路を 1 つにまとめる中継です（コマンド名 `aka-provisioner`）。
 
 ```
 [aka-ossbss] ──mTLS（X-Operator-Id / X-Trace-ID / Idempotency-Key）──> [aka-provisioner] ── Valkey（専用。冪等と監査ログ）
@@ -32,7 +32,7 @@
 | `/status` | aka-provisioner の版・証明書・読み直しの日時と、下流ごとの状態（30 秒ごとに集めた下流の `/status`） |
 | `/audit-logs` | aka-provisioner の監査ログ |
 | `/vecgen/...` | aka-vecgen の管理API の中継（加入者、AV クライアントの読み出し、AV 用のサーバー証明書、監査ログ） |
-| `/radius/...` | aka-radius の管理API の中継（加入者、セッション、利用の集計、RADIUS クライアントと取得先の読み出し、監査ログ） |
+| `/radius/...` | aka-radius の管理API の中継（加入者、セッション、利用の集計、RADIUS クライアントと取得先の読み出し、Chargeable-User-Identity の値からの逆引き、監査ログ） |
 | `/ca/...` | radsec-ca の管理API の中継（CA の作成と持ち込みの CA の登録、CRL、発行、失効） |
 | `/edges/{edgeId}/...` | エッジの管理API の中継（テナントの宣言、CSR と証明書、反映、CRL の取り直し、再起動、ログ、接続の状態） |
 
@@ -127,7 +127,7 @@ Valkey のバックアップと戻しは `scripts/backup-valkey.sh`・`scripts/r
 | ファイル | 内容 |
 |---|---|
 | [docs/design-overview.md](docs/design-overview.md) | 設計概要（MVP。決定事項と段階の記録） |
-| [docs/openapi/provisioner-api.yaml](docs/openapi/provisioner-api.yaml) | API 仕様（2.1.0。中継の口の一覧と、自分の口） |
+| [docs/openapi/provisioner-api.yaml](docs/openapi/provisioner-api.yaml) | API 仕様（2.2.0。中継の口の一覧と、自分の口） |
 | [docs/operation-guide.md](docs/operation-guide.md) | 運用ガイド（導入、下流と管理クライアント、Fluent Bit、公開範囲、ログと監査ログ、バックアップと戻し、更新、障害時の確かめ） |
 
 ## 開発

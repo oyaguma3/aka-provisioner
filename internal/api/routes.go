@@ -99,6 +99,9 @@ var allowlist = map[kind][]route{
 		{http.MethodGet, "/usage", ""},
 		{http.MethodGet, "/clients", ""},
 		{http.MethodGet, "/sources", ""},
+		// Chargeable-User-Identity の値から加入者を引く口（aka-radius の管理API 2.2.0 から）。読み出しなので
+		// Idempotency-Key は求めず、監査ログにも残さない（利用者を特定した記録は、呼び出した aka-ossbss が残す）。
+		{http.MethodGet, "/cui/lookup", ""},
 		{http.MethodGet, "/audit-logs", ""},
 	},
 	kindCA: {

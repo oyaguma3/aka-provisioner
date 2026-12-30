@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: aka-provisioner API
-  version: 2.1.0
+  version: 2.2.0
   description: |
     管理面の aka-ossbss から、下流（aka-vecgen・aka-radius の管理API 2.0.0、radsec-ca の管理API 0.2.0、エッジの管理API 1.0.0）への
     変更の経路を 1 つにまとめる中継の API。設計は `docs/design-overview.md`（§6〜§10、§14 の「段階 3-1 で決めたこと」「段階 4-2 で決めたこと」）を参照。
@@ -623,6 +623,27 @@ paths:
       tags: [radius]
       summary: 下流の GET /sources を中継する
       operationId: radiusGetSources
+      parameters:
+        - $ref: '#/components/parameters/OperatorId'
+        - $ref: '#/components/parameters/TraceId'
+      responses:
+        default:
+          $ref: '#/components/responses/Relayed'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '502':
+          $ref: '#/components/responses/DownstreamError'
+        '503':
+          $ref: '#/components/responses/DownstreamUnavailable'
+  /radius/cui/lookup:
+    get:
+      tags: [radius]
+      summary: 下流の GET /cui/lookup を中継する
+      description: |
+        Chargeable-User-Identity（CUI）の値から加入者を引く（aka-radius の管理API 2.2.0 から）。クエリー（`cui`・`operatorName`）は
+        そのまま下流に渡す。読み出しなので `Idempotency-Key` は要らず、aka-provisioner の監査ログにも残らない
+        （利用者を特定した記録は、呼び出した側が残す）。
+      operationId: radiusLookupCui
       parameters:
         - $ref: '#/components/parameters/OperatorId'
         - $ref: '#/components/parameters/TraceId'

@@ -262,7 +262,7 @@ jobs:
       # 契約の試験の相手にする下流のコミット。aka-mvpset の versions.env の VECGEN_REF・RADIUS_REF・CA_REF・EDGE_REF と一致させる
       # （下流の API を変えたら、その main に入った後のコミットに更新する）。
       VECGEN_REF: ead04b1054b74431cb2446863b240ecc09fbf8b8
-      RADIUS_REF: 15b180e78407f77b637f1395dc21f7829b717ab0
+      RADIUS_REF: ab4e3f2ab74b6ecfa246e04dd303eab1064dd50e
       CA_REF: 1509373cb48f2f7b0b0fcc47301c6ebcc85945a7
       EDGE_REF: eccfe6d471a2de4025975876f90c977a494d26f7
     steps:
